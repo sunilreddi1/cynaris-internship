@@ -1,0 +1,6 @@
+sale_id,customer_name,product_name,amount,city
+1,Rahul,Laptop,55000.00,Hyderabad
+2,Priya,Mobile,30000.00,Bangalore
+4,Sneha,Table,18000.00,Hyderabad
+7,Ravi,Desk,20000.00,Bangalore
+10,Sita,Sofa,45000.00,NULL
