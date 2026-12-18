@@ -1,0 +1,126 @@
+
+<html>
+<head>
+<title>Great Expectations Data Quality Report</title>
+<style>
+body { font-family: Arial; margin: 30px; }
+h1 { color: #243b53; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+th { background-color: #e8eef5; }
+</style>
+</head>
+<body>
+<h1>Great Expectations Validation Report</h1>
+<h2>Original Dataset: 8/8 Passed</h2>
+<h2>Corrupted Dataset: 5/8 Passed, 3 Failed</h2>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Dataset</th>
+      <th>Expectation</th>
+      <th>Column</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Original Dataset</td>
+      <td>expect_column_values_to_not_be_null</td>
+      <td>Order ID</td>
+      <td>PASSED</td>
+    </tr>
+    <tr>
+      <td>Original Dataset</td>
+      <td>expect_column_values_to_not_be_null</td>
+      <td>Customer ID</td>
+      <td>PASSED</td>
+    </tr>
+    <tr>
+      <td>Original Dataset</td>
+      <td>expect_column_values_to_not_be_null</td>
+      <td>Product ID</td>
+      <td>PASSED</td>
+    </tr>
+    <tr>
+      <td>Original Dataset</td>
+      <td>expect_column_values_to_be_unique</td>
+      <td>Row ID</td>
+      <td>PASSED</td>
+    </tr>
+    <tr>
+      <td>Original Dataset</td>
+      <td>expect_column_values_to_be_between</td>
+      <td>Sales</td>
+      <td>PASSED</td>
+    </tr>
+    <tr>
+      <td>Original Dataset</td>
+      <td>expect_column_values_to_be_between</td>
+      <td>Quantity</td>
+      <td>PASSED</td>
+    </tr>
+    <tr>
+      <td>Original Dataset</td>
+      <td>expect_column_values_to_be_between</td>
+      <td>Discount</td>
+      <td>PASSED</td>
+    </tr>
+    <tr>
+      <td>Original Dataset</td>
+      <td>expect_column_values_to_be_in_set</td>
+      <td>Ship Mode</td>
+      <td>PASSED</td>
+    </tr>
+    <tr>
+      <td>Corrupted Dataset</td>
+      <td>expect_column_values_to_not_be_null</td>
+      <td>Order ID</td>
+      <td>PASSED</td>
+    </tr>
+    <tr>
+      <td>Corrupted Dataset</td>
+      <td>expect_column_values_to_not_be_null</td>
+      <td>Customer ID</td>
+      <td>FAILED</td>
+    </tr>
+    <tr>
+      <td>Corrupted Dataset</td>
+      <td>expect_column_values_to_not_be_null</td>
+      <td>Product ID</td>
+      <td>PASSED</td>
+    </tr>
+    <tr>
+      <td>Corrupted Dataset</td>
+      <td>expect_column_values_to_be_unique</td>
+      <td>Row ID</td>
+      <td>PASSED</td>
+    </tr>
+    <tr>
+      <td>Corrupted Dataset</td>
+      <td>expect_column_values_to_be_between</td>
+      <td>Sales</td>
+      <td>FAILED</td>
+    </tr>
+    <tr>
+      <td>Corrupted Dataset</td>
+      <td>expect_column_values_to_be_between</td>
+      <td>Quantity</td>
+      <td>PASSED</td>
+    </tr>
+    <tr>
+      <td>Corrupted Dataset</td>
+      <td>expect_column_values_to_be_between</td>
+      <td>Discount</td>
+      <td>PASSED</td>
+    </tr>
+    <tr>
+      <td>Corrupted Dataset</td>
+      <td>expect_column_values_to_be_in_set</td>
+      <td>Ship Mode</td>
+      <td>FAILED</td>
+    </tr>
+  </tbody>
+</table>
+</body>
+</html>

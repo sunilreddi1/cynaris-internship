@@ -1,0 +1,7 @@
+Column,Classification,PII,Protection
+Customer Name,Confidential,Yes,Replace name with customer token
+Customer ID,Confidential,Potential indirect identifier,Tokenization
+City,Internal,Potentially identifying in combination,Aggregate or generalize
+State,Internal,Potentially identifying in combination,Aggregate reporting
+Postal Code,Confidential,Potentially identifying,Mask or generalize ZIP code
+Order ID,Internal,No direct PII,Restrict access

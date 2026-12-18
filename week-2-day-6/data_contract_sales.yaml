@@ -1,0 +1,123 @@
+dataContractSpecification: 0.9.3
+
+id: superstore-sales-v1
+
+info:
+  title: Superstore Sales Data Contract
+  description: Data quality and governance agreement for the Superstore sales dataset
+  owner: data-engineering
+  producer: data-engineering
+  consumer: BI-dashboard-team
+  version: 1.0.0
+  sla: "99.5% freshness within 2 hours"
+
+servers:
+  production:
+    type: filesystem
+    path: week-2-day-6/data/Superstore.csv
+
+models:
+  superstore_sales:
+    description: Sales transaction records for BI reporting
+    fields:
+      Row ID:
+        type: integer
+        required: true
+        unique: true
+        classification: internal
+
+      Order ID:
+        type: string
+        required: true
+        classification: internal
+
+      Order Date:
+        type: date
+        required: true
+        classification: internal
+
+      Ship Date:
+        type: date
+        required: true
+        classification: internal
+
+      Customer ID:
+        type: string
+        required: true
+        classification: confidential
+        pii: true
+        masking: tokenization
+
+      Customer Name:
+        type: string
+        required: true
+        classification: confidential
+        pii: true
+        masking: replace_with_customer_token
+
+      Customer Email:
+        type: string
+        required: false
+        classification: confidential
+        pii: true
+        masking: email_masking
+
+      Product ID:
+        type: string
+        required: true
+        classification: internal
+
+      Sales:
+        type: number
+        required: true
+        minimum: 0
+        classification: internal
+
+      Quantity:
+        type: integer
+        required: true
+        minimum: 1
+        classification: internal
+
+      Discount:
+        type: number
+        required: true
+        minimum: 0
+        maximum: 1
+        classification: internal
+
+      Profit:
+        type: number
+        required: true
+        classification: internal
+
+quality:
+  completeness:
+    required_fields_null_rate: 0
+
+  uniqueness:
+    unique_fields:
+      - Row ID
+
+  validity:
+    sales_minimum: 0
+    quantity_minimum: 1
+    discount_range: [0, 1]
+
+  consistency:
+    rule: "Order Date must be less than or equal to Ship Date"
+
+freshness:
+  maximum_delay: 2 hours
+  availability: 99.5%
+
+security:
+  classification: confidential
+  pii_protection: required
+  access_control: role_based
+  encryption_at_rest: required
+  encryption_in_transit: required
+
+change_management:
+  breaking_changes_require_approval: true
+  notify_consumer_before_schema_changes: true
